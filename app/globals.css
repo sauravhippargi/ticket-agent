@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-display: "Fraunces", serif;
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-cream-50: #FBF9F4;
+  --color-cream-100: #F5F1E8;
+  --color-cream-200: #EBE4D2;
+
+  --color-ink-900: #1A1814;
+  --color-ink-800: #2A2620;
+  --color-ink-700: #3D3830;
+  --color-ink-600: #5C544A;
+  --color-ink-500: #7A7066;
+  --color-ink-400: #9E948A;
+  --color-ink-300: #C4BCB0;
+
+  --color-amber: #B8800A;
+  --color-amber-soft: #E6C56B;
+  --color-amber-tint: #F7EBC9;
+
+  --color-moss: #3F6B43;
+  --color-moss-soft: #7BA37F;
+  --color-moss-tint: #D9E7DA;
+
+  --animate-fade-in: fadeIn 0.4s ease-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+  --animate-shimmer: shimmer 2s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
-@media (prefers-color-scheme: dark) {
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: #fbf9f4;
+    --bg-elevated: #f5f1e8;
+    --border: #ebe4d2;
+    --text: #1a1814;
+    --text-muted: #5c544a;
+    --text-subtle: #9e948a;
+    --accent-amber: #b8800a;
+    --accent-moss: #3f6b43;
+  }
+
+  .dark {
+    --bg: #14110d;
+    --bg-elevated: #1f1b15;
+    --border: #2e2820;
+    --text: #f5f1e8;
+    --text-muted: #c4bcb0;
+    --text-subtle: #7a7066;
+    --accent-amber: #e6c56b;
+    --accent-moss: #7ba37f;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background: var(--bg);
+    color: var(--text);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: var(--accent-amber);
+    color: var(--bg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* The subtle paper texture that gives the cream background depth */
+  .paper-texture {
+    background-image:
+      radial-gradient(circle at 25% 25%, rgba(184, 128, 10, 0.015) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(63, 107, 67, 0.015) 0%, transparent 50%);
+  }
+
+  .editorial-divider {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      var(--border) 20%,
+      var(--border) 80%,
+      transparent 100%
+    );
+  }
+
+  /* Shimmer for loading states */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--bg-elevated) 0%,
+      var(--border) 50%,
+      var(--bg-elevated) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
 }
